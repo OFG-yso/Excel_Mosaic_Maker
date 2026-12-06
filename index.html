@@ -67,10 +67,10 @@ body {
 
 .top { display: grid; gap: 10px; margin-bottom: 24px; }
 h1 { font-size: 1.7rem; line-height: 1.25; font-weight: 700; margin: 0; text-wrap: balance; letter-spacing: 0.01em; }
-/* 1行に収める。約58文字ぶんの幅(画面幅-余白)に合わせて文字サイズを12〜15pxで調整し、それでも足りない狭い画面では文節で折り返す */
-.lede { margin: 0; color: var(--muted); font-size: clamp(12px, calc((100vw - 56px) / 58), 15px); }
+/* 1行に収める。約46文字ぶんの幅(画面幅-余白)に合わせて文字サイズを12〜15pxで調整し、それでも足りない狭い画面では文節で折り返す */
+.lede { margin: 0; color: var(--muted); font-size: clamp(12px, calc((100vw - 56px) / 46), 15px); }
 .lede span { display: inline-block; }   /* 文節の途中で改行しない */
-@media (max-width: 719px) { .lede { font-size: 15px; } }   /* 1行に収まらない幅では、読みやすい大きさで文節ごとに折り返す */
+@media (max-width: 599px) { .lede { font-size: 15px; } }   /* 1行に収まらない幅では、読みやすい大きさで文節ごとに折り返す */
 .strip { display: flex; height: 8px; max-width: 420px; border-radius: 4px; overflow: hidden; margin-top: 6px; }
 .strip span { flex: 1; }
 
@@ -232,7 +232,7 @@ select:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
       <h1>Excelモザイクメーカー</h1>
       <button class="topbtn" id="lic" type="button" aria-haspopup="dialog">外部通信・ライセンス</button>
     </div>
-    <p class="lede"><span>写真を指定した縦ピクセル数に縮小し、</span><span>選んだパレットの色だけで塗り分けて、</span><span>1ピクセル1セルのExcelシートに書き出します。</span></p>
+    <p class="lede"><span>画像をピクセルアート（ドット絵）に変換して、</span><span>1ピクセル1セルのExcelシートに書き出します。</span></p>
     <div class="strip" id="strip" aria-hidden="true"></div>
   </header>
 
