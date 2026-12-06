@@ -67,8 +67,10 @@ body {
 
 .top { display: grid; gap: 10px; margin-bottom: 24px; }
 h1 { font-size: 1.7rem; line-height: 1.25; font-weight: 700; margin: 0; text-wrap: balance; letter-spacing: 0.01em; }
-.lede { margin: 0; color: var(--muted); max-width: 40em; }
+/* 1行に収める。約58文字ぶんの幅(画面幅-余白)に合わせて文字サイズを12〜15pxで調整し、それでも足りない狭い画面では文節で折り返す */
+.lede { margin: 0; color: var(--muted); font-size: clamp(12px, calc((100vw - 56px) / 58), 15px); }
 .lede span { display: inline-block; }   /* 文節の途中で改行しない */
+@media (max-width: 719px) { .lede { font-size: 15px; } }   /* 1行に収まらない幅では、読みやすい大きさで文節ごとに折り返す */
 .strip { display: flex; height: 8px; max-width: 420px; border-radius: 4px; overflow: hidden; margin-top: 6px; }
 .strip span { flex: 1; }
 
@@ -209,7 +211,7 @@ select:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .dlg-body h3 { margin: 16px 0 4px; font-size: 0.95rem; font-weight: 700; }
 .dlg-body h3:first-child { margin-top: 4px; }
 .dlg-body p { margin: 0; font-size: 0.9rem; line-height: 1.75; }
-.dlg-body .sign { margin-top: 6px; color: var(--muted); }
+.dlg-body .sign { margin-top: 6px; color: var(--muted); text-align: right; }
 .dlg .note { margin: 0; padding: 8px 22px 0; }
 .dlg-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; padding: 14px 22px 18px; }
 .dlg-actions .btn { width: auto; }
@@ -322,7 +324,7 @@ select:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
       <p>「Excelモザイクメーカー」は、任意のカラーパレットと解像度で画像をモザイク化し、Microsoft Excel形式(.xlsx)で保存します。文化祭で巨大なモザイクアートを製作するための元データを提供するアプリケーションとして、バイブコーディングにてClaude Codeと共に開発したものです。CC BY 4.0としますので、ユーザーの判断にて自由に改変してご活用いただいて問題ありません。</p>
       <p class="sign">2026年12月　大藤　泰生</p>
       <h3>外部通信とデータ</h3>
-      <p>このアプリはHTMLファイル1個で動作します。ローカルファイルとして使う場合、外部通信はありません。外部ライブラリー・解析ツール・広告は使用していません。</p>
+      <p>このアプリはHTMLファイル1個で動作します。ローカルファイルとして使う場合、外部通信はありません。外部ライブラリー・解析ツール・広告は使用していません。Excel出力にExcelJS(MIT)を内蔵しています。</p>
       <h3>端末にダウンロード</h3>
       <p>このアプリはHTMLファイル1個だけで動作します。端末にダウンロードすれば、ご自身の端末で自由に改変することができます。ぜひバイブコーディング等で改変してみてください。</p>
     </div>
